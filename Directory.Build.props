@@ -9,7 +9,5 @@
     <PlatformTarget>x64</PlatformTarget>
     <!-- Keep symbols inside the binaries so the portable build is a single file. -->
     <DebugType>embedded</DebugType>
-    <!-- Product version shows exactly the release version (e.g. 0.1.0), without the "+<commit sha>" suffix. -->
-    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
   </PropertyGroup>
 </Project>
