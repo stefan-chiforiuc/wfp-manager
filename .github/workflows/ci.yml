@@ -1,0 +1,59 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+
+jobs:
+  build-test:
+    name: Build, test, publish
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+          cache: true
+          cache-dependency-path: '**/*.csproj'
+
+      - name: Restore
+        run: dotnet restore WfpManager.slnx
+
+      - name: Build
+        run: dotnet build WfpManager.slnx -c Release --no-restore
+
+      # Hosted Windows runners are elevated, so the read-only live WFP tests run too.
+      - name: Test
+        run: dotnet test --project tests/WfpManager.Core.Tests -c Release --no-build --report-trx --results-directory TestResults
+
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-results
+          path: TestResults
+
+      - name: Publish portable exe
+        run: dotnet publish src/WfpManager.App -p:PublishProfile=Portable
+
+      - name: Upload portable exe
+        uses: actions/upload-artifact@v7
+        with:
+          name: WfpManager-portable
+          path: artifacts/portable/WfpManager.exe
+          retention-days: 14

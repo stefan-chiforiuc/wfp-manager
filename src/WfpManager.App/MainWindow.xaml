@@ -1,0 +1,64 @@
+<Window x:Class="WfpManager.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="clr-namespace:WfpManager.App.ViewModels"
+        xmlns:v="clr-namespace:WfpManager.App.Views"
+        Title="WFP Manager"
+        Icon="/Assets/app.ico"
+        Width="1440" Height="880" MinWidth="960" MinHeight="600"
+        WindowStartupLocation="CenterScreen">
+    <Window.Resources>
+        <DataTemplate DataType="{x:Type vm:FiltersViewModel}"><v:FiltersView /></DataTemplate>
+        <DataTemplate DataType="{x:Type vm:DisabledViewModel}"><v:DisabledView /></DataTemplate>
+        <DataTemplate DataType="{x:Type vm:AuditViewModel}"><v:AuditView /></DataTemplate>
+        <DataTemplate DataType="{x:Type vm:SnapshotsViewModel}"><v:SnapshotsView /></DataTemplate>
+        <DataTemplate DataType="{x:Type vm:NetEventsViewModel}"><v:NetEventsView /></DataTemplate>
+        <DataTemplate DataType="{x:Type vm:ObjectsViewModel}"><v:ObjectsView /></DataTemplate>
+        <DataTemplate DataType="{x:Type vm:SettingsViewModel}"><v:SettingsView /></DataTemplate>
+        <BooleanToVisibilityConverter x:Key="BoolToVis" />
+    </Window.Resources>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="230" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!-- Navigation -->
+        <DockPanel Grid.Column="0" Margin="8,12,4,8">
+            <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="10,0,0,14">
+                <Image Source="{StaticResource AppLogo}" Width="28" Height="28" VerticalAlignment="Center" />
+                <TextBlock Text="WFP Manager" FontSize="18" FontWeight="SemiBold" Margin="10,0,0,0" VerticalAlignment="Center" />
+            </StackPanel>
+            <ListBox ItemsSource="{Binding Pages}" SelectedItem="{Binding SelectedPage}" BorderThickness="0" Background="Transparent">
+                <ListBox.ItemTemplate>
+                    <DataTemplate DataType="{x:Type vm:NavItem}">
+                        <StackPanel Orientation="Horizontal" Margin="2,4">
+                            <TextBlock FontFamily="{StaticResource IconFont}" Text="{Binding Glyph}" FontSize="16" Width="22" VerticalAlignment="Center" />
+                            <TextBlock Text="{Binding Title}" Margin="8,0,0,0" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+        </DockPanel>
+
+        <!-- Page -->
+        <ContentControl Grid.Column="1" Margin="12,12,16,8" Content="{Binding SelectedPage.ViewModel}" Focusable="False" />
+
+        <!-- Status bar -->
+        <Border Grid.Row="1" Grid.ColumnSpan="2" Padding="12,6" BorderThickness="0,1,0,0"
+                BorderBrush="{DynamicResource {x:Static SystemColors.ControlLightBrushKey}}">
+            <DockPanel>
+                <ProgressBar DockPanel.Dock="Right" Width="140" Height="4" IsIndeterminate="True" VerticalAlignment="Center"
+                             Visibility="{Binding Status.IsBusy, Converter={StaticResource BoolToVis}}" />
+                <TextBlock DockPanel.Dock="Right" Margin="0,0,16,0" Opacity="0.7" VerticalAlignment="Center"
+                           Text="{Binding State.LastRefresh, StringFormat='Last refresh {0:HH:mm:ss}', TargetNullValue='Not loaded'}" />
+                <TextBlock Text="{Binding Status.Message}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+            </DockPanel>
+        </Border>
+    </Grid>
+</Window>

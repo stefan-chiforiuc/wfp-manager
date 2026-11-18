@@ -1,0 +1,128 @@
+<!-- Shared styles. Merged from App.OnStartup *after* ThemeMode has loaded the Fluent dictionaries,
+     so BasedOn="{StaticResource {x:Type ...}}" resolves to the Fluent control styles. -->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+        <!-- Vector version of Assets/app.ico (same geometry as tools/make-icon.ps1 on a 256 grid), crisp at any size/DPI. -->
+        <DrawingImage x:Key="AppLogo">
+            <DrawingImage.Drawing>
+                <DrawingGroup>
+                    <GeometryDrawing Geometry="M0,0 H256 V256 H0 Z" Brush="Transparent" />
+                    <GeometryDrawing>
+                        <GeometryDrawing.Geometry>
+                            <RectangleGeometry Rect="7.68,7.68,240.64,240.64" RadiusX="56.32" RadiusY="56.32" />
+                        </GeometryDrawing.Geometry>
+                        <GeometryDrawing.Brush>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="256,256" MappingMode="Absolute">
+                                <GradientStop Color="#1240A0" Offset="0" />
+                                <GradientStop Color="#0096AA" Offset="1" />
+                            </LinearGradientBrush>
+                        </GeometryDrawing.Brush>
+                    </GeometryDrawing>
+                    <GeometryDrawing Brush="#2DFFFFFF"
+                                     Geometry="M51.2,53.15 L128,38.4 L204.8,53.15 L204.8,121.34 C204.8,182.17 155.65,207.97 128,222.72 C100.35,207.97 51.2,182.17 51.2,121.34 Z">
+                        <GeometryDrawing.Pen>
+                            <Pen Brush="White" Thickness="14" LineJoin="Round" />
+                        </GeometryDrawing.Pen>
+                    </GeometryDrawing>
+                    <GeometryDrawing Brush="#FFC42E"
+                                     Geometry="M82.08,84.48 L174.08,84.48 L135.37,135.17 L135.37,176.64 L120.63,163.74 L120.63,135.17 Z" />
+                </DrawingGroup>
+            </DrawingImage.Drawing>
+        </DrawingImage>
+
+        <FontFamily x:Key="IconFont">Segoe Fluent Icons, Segoe MDL2 Assets</FontFamily>
+
+        <Style x:Key="PageTitle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="24" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Margin" Value="0,0,0,4" />
+        </Style>
+
+        <Style x:Key="PageSubtitle" TargetType="TextBlock">
+            <Setter Property="Opacity" Value="0.75" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+            <Setter Property="Margin" Value="0,0,0,12" />
+        </Style>
+
+        <Style x:Key="SectionTitle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="15" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Margin" Value="0,8,0,6" />
+        </Style>
+
+        <Style x:Key="FieldLabel" TargetType="TextBlock">
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="Margin" Value="0,0,6,0" />
+            <Setter Property="Opacity" Value="0.8" />
+        </Style>
+
+        <Style x:Key="ToolbarPanel" TargetType="WrapPanel">
+            <Setter Property="Margin" Value="0,0,0,8" />
+        </Style>
+
+        <Style x:Key="ReadOnlyGrid" TargetType="DataGrid" BasedOn="{StaticResource {x:Type DataGrid}}">
+            <Setter Property="IsReadOnly" Value="True" />
+            <Setter Property="AutoGenerateColumns" Value="False" />
+            <Setter Property="SelectionMode" Value="Single" />
+            <Setter Property="SelectionUnit" Value="FullRow" />
+            <Setter Property="HeadersVisibility" Value="Column" />
+            <Setter Property="GridLinesVisibility" Value="Horizontal" />
+            <Setter Property="CanUserReorderColumns" Value="True" />
+            <Setter Property="CanUserResizeRows" Value="False" />
+            <Setter Property="EnableRowVirtualization" Value="True" />
+            <Setter Property="EnableColumnVirtualization" Value="True" />
+            <Setter Property="VirtualizingPanel.VirtualizationMode" Value="Recycling" />
+            <Setter Property="VirtualizingPanel.ScrollUnit" Value="Pixel" />
+            <Setter Property="ClipboardCopyMode" Value="IncludeHeader" />
+        </Style>
+
+        <!-- Colors the Action column: Block red, Permit green. -->
+        <Style x:Key="ActionCell" TargetType="TextBlock">
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Style.Triggers>
+                <Trigger Property="Text" Value="Block">
+                    <Setter Property="Foreground" Value="#E0453A" />
+                </Trigger>
+                <Trigger Property="Text" Value="Permit">
+                    <Setter Property="Foreground" Value="#2E9E44" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="DiffKindCell" TargetType="TextBlock">
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Style.Triggers>
+                <Trigger Property="Text" Value="Added">
+                    <Setter Property="Foreground" Value="#2E9E44" />
+                </Trigger>
+                <Trigger Property="Text" Value="Removed">
+                    <Setter Property="Foreground" Value="#E0453A" />
+                </Trigger>
+                <Trigger Property="Text" Value="Modified">
+                    <Setter Property="Foreground" Value="#D08A00" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+            <Setter Property="Margin" Value="0,0,6,6" />
+            <Setter Property="Padding" Value="12,5" />
+        </Style>
+
+        <Style x:Key="AccentAction" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+            <Setter Property="Margin" Value="0,0,6,6" />
+            <Setter Property="Padding" Value="12,5" />
+            <Setter Property="Background" Value="{DynamicResource {x:Static SystemColors.AccentColorBrushKey}}" />
+            <Setter Property="Foreground" Value="White" />
+        </Style>
+
+        <Style TargetType="ComboBox" BasedOn="{StaticResource {x:Type ComboBox}}">
+            <Setter Property="Margin" Value="0,0,12,6" />
+            <Setter Property="MinWidth" Value="160" />
+        </Style>
+
+        <Style TargetType="CheckBox" BasedOn="{StaticResource {x:Type CheckBox}}">
+            <Setter Property="Margin" Value="0,0,12,6" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+    </ResourceDictionary>

@@ -1,0 +1,9 @@
+﻿<Application x:Class="WfpManager.App.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             ThemeMode="System"
+             ShutdownMode="OnMainWindowClose">
+    <Application.Resources>
+        <!-- Styles live in Themes/Styles.xaml and are merged at startup (see App.OnStartup). -->
+    </Application.Resources>
+</Application>

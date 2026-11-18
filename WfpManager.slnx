@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/WfpManager.App/WfpManager.App.csproj" />
+    <Project Path="src/WfpManager.Core/WfpManager.Core.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/WfpManager.Core.Tests/WfpManager.Core.Tests.csproj" />
+  </Folder>
+</Solution>

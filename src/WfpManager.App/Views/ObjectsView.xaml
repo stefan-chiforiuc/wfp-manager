@@ -1,0 +1,23 @@
+<UserControl x:Class="WfpManager.App.Views.ObjectsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <TextBlock Style="{StaticResource PageTitle}" Text="{Binding Title}" Margin="0,0,0,12" />
+
+        <WrapPanel Grid.Row="1" Style="{StaticResource ToolbarPanel}">
+            <TextBlock Style="{StaticResource FieldLabel}" Text="Search" />
+            <TextBox Width="260" Margin="0,0,12,6" Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged, Delay=250}" />
+            <Button Content="Refresh" Command="{Binding RefreshCommand}" />
+            <TextBlock Text="{Binding CountText}" VerticalAlignment="Center" Opacity="0.75" Margin="0,0,0,6" />
+        </WrapPanel>
+
+        <!-- Columns are generated from the row record for each object type. -->
+        <DataGrid Grid.Row="2" Style="{StaticResource ReadOnlyGrid}" AutoGenerateColumns="True" ItemsSource="{Binding View}" />
+    </Grid>
+</UserControl>

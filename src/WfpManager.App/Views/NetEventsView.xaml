@@ -1,0 +1,43 @@
+<UserControl x:Class="WfpManager.App.Views.NetEventsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <StackPanel>
+            <TextBlock Style="{StaticResource PageTitle}" Text="Network events" />
+            <TextBlock Style="{StaticResource PageSubtitle}"
+                       Text="Traffic the filtering engine dropped (or allowed, when that keyword is enabled in Settings), with the filter responsible. Use 'Show filter' to jump to the filter and inspect or deactivate it." />
+        </StackPanel>
+
+        <WrapPanel Grid.Row="1" Style="{StaticResource ToolbarPanel}">
+            <ComboBox ItemsSource="{Binding Ranges}" SelectedItem="{Binding SelectedRange}" DisplayMemberPath="Label" />
+            <CheckBox Content="Drops only" IsChecked="{Binding DropsOnly}" />
+            <Button Style="{StaticResource AccentAction}" Content="Load" Command="{Binding LoadCommand}" />
+            <TextBlock Style="{StaticResource FieldLabel}" Text="Search" />
+            <TextBox Width="240" Margin="0,0,12,6" Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged, Delay=250}" />
+            <Button Content="Show filter" Command="{Binding ShowFilterCommand}" />
+            <TextBlock Text="{Binding CountText}" VerticalAlignment="Center" Opacity="0.75" Margin="0,0,0,6" />
+        </WrapPanel>
+
+        <DataGrid Grid.Row="2" Style="{StaticResource ReadOnlyGrid}" ItemsSource="{Binding View}" SelectedItem="{Binding Selected}">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Time" Binding="{Binding Time, StringFormat='yyyy-MM-dd HH:mm:ss'}" Width="160" />
+                <DataGridTextColumn Header="Type" Binding="{Binding Type}" Width="150" />
+                <DataGridTextColumn Header="Dir" Binding="{Binding Direction}" Width="50" />
+                <DataGridTextColumn Header="Proto" Binding="{Binding Protocol}" Width="70" />
+                <DataGridTextColumn Header="Local" Binding="{Binding Local}" Width="170" />
+                <DataGridTextColumn Header="Remote" Binding="{Binding Remote}" Width="190" />
+                <DataGridTextColumn Header="Application" Binding="{Binding Application}" Width="280" />
+                <DataGridTextColumn Header="Filter ID" Binding="{Binding FilterId}" Width="90" />
+                <DataGridTextColumn Header="Filter" Binding="{Binding Filter}" Width="240" />
+                <DataGridTextColumn Header="Layer" Binding="{Binding Layer}" Width="180" />
+                <DataGridTextColumn Header="User" Binding="{Binding User}" Width="*" />
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
+</UserControl>

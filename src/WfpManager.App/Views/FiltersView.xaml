@@ -1,0 +1,110 @@
+<UserControl x:Class="WfpManager.App.Views.FiltersView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:WfpManager.App.ViewModels">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <StackPanel>
+            <TextBlock Style="{StaticResource PageTitle}" Text="Filters" />
+            <TextBlock Style="{StaticResource PageSubtitle}"
+                       Text="All filters in the Base Filtering Engine. Search by name, application, layer, provider, ID (id:1234) or key (key:{guid}). Deactivate removes a filter and keeps a backup so it can be activated again." />
+        </StackPanel>
+
+        <WrapPanel Grid.Row="1" Style="{StaticResource ToolbarPanel}">
+            <TextBlock Style="{StaticResource FieldLabel}" Text="Search" />
+            <TextBox Width="260" Margin="0,0,12,6" Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged, Delay=250}" />
+            <TextBlock Style="{StaticResource FieldLabel}" Text="Layer" />
+            <ComboBox ItemsSource="{Binding LayerOptions}" SelectedItem="{Binding SelectedLayer}" Width="220" />
+            <TextBlock Style="{StaticResource FieldLabel}" Text="Action" />
+            <ComboBox ItemsSource="{Binding ActionOptions}" SelectedItem="{Binding SelectedAction}" />
+            <TextBlock Style="{StaticResource FieldLabel}" Text="Provider" />
+            <ComboBox ItemsSource="{Binding ProviderOptions}" SelectedItem="{Binding SelectedProvider}" Width="220" />
+            <Button Content="Clear" Command="{Binding ClearFiltersCommand}" />
+            <Button Content="Refresh" Command="{Binding RefreshCommand}" />
+            <CheckBox Content="Auto-refresh on changes" IsChecked="{Binding State.AutoRefresh}" />
+            <TextBlock Text="{Binding CountText}" VerticalAlignment="Center" Opacity="0.75" Margin="0,0,0,6" />
+        </WrapPanel>
+
+        <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="3*" MinWidth="400" />
+                <ColumnDefinition Width="6" />
+                <ColumnDefinition Width="2*" MinWidth="320" />
+            </Grid.ColumnDefinitions>
+
+            <DataGrid Style="{StaticResource ReadOnlyGrid}" ItemsSource="{Binding View}" SelectedItem="{Binding Selected}">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="70" />
+                    <DataGridTextColumn Header="Name" Binding="{Binding Name}" Width="240" />
+                    <DataGridTextColumn Header="Action" Binding="{Binding Action}" Width="150" ElementStyle="{StaticResource ActionCell}" />
+                    <DataGridTextColumn Header="Layer" Binding="{Binding Layer}" Width="190" />
+                    <DataGridTextColumn Header="Provider" Binding="{Binding Provider}" Width="170" />
+                    <DataGridTextColumn Header="Application" Binding="{Binding Application}" Width="260" />
+                    <DataGridTextColumn Header="Sublayer" Binding="{Binding SubLayer}" Width="170" />
+                    <DataGridTextColumn Header="Callout" Binding="{Binding Callout}" Width="170" />
+                    <DataGridTextColumn Header="Weight" Binding="{Binding Weight}" Width="150" />
+                    <DataGridTextColumn Header="Flags" Binding="{Binding Flags}" Width="150" />
+                    <DataGridTextColumn Header="Cond." Binding="{Binding ConditionCount}" Width="55" />
+                    <DataGridTextColumn Header="Key" Binding="{Binding Key}" Width="280" />
+                </DataGrid.Columns>
+            </DataGrid>
+
+            <GridSplitter Grid.Column="1" Width="6" HorizontalAlignment="Stretch" Background="Transparent" />
+
+            <Grid Grid.Column="2" Margin="6,0,0,0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+                <WrapPanel>
+                    <Button Style="{StaticResource AccentAction}" Content="Deactivate filter..." Command="{Binding DeactivateCommand}" />
+                    <Button Content="Copy JSON" Command="{Binding CopyJsonCommand}" />
+                    <Button Content="Export..." Command="{Binding ExportJsonCommand}" />
+                </WrapPanel>
+                <DataGrid Grid.Row="1" Style="{StaticResource ReadOnlyGrid}" ItemsSource="{Binding SelectedProperties}" SelectionUnit="Cell">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Property" Binding="{Binding Name}" Width="130" />
+                        <DataGridTextColumn Header="Value" Binding="{Binding Value}" Width="*">
+                            <DataGridTextColumn.ElementStyle>
+                                <Style TargetType="TextBlock"><Setter Property="TextWrapping" Value="Wrap" /></Style>
+                            </DataGridTextColumn.ElementStyle>
+                        </DataGridTextColumn>
+                    </DataGrid.Columns>
+                </DataGrid>
+                <TextBlock Grid.Row="2" Style="{StaticResource SectionTitle}" Text="Conditions" />
+                <DataGrid Grid.Row="3" Style="{StaticResource ReadOnlyGrid}" ItemsSource="{Binding SelectedConditions}" SelectionUnit="Cell">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Field" Binding="{Binding Field}" Width="170" />
+                        <DataGridTextColumn Header="Match" Binding="{Binding Match}" Width="80" />
+                        <DataGridTextColumn Header="Value" Binding="{Binding Value}" Width="*">
+                            <DataGridTextColumn.ElementStyle>
+                                <Style TargetType="TextBlock"><Setter Property="TextWrapping" Value="Wrap" /></Style>
+                            </DataGridTextColumn.ElementStyle>
+                        </DataGridTextColumn>
+                        <DataGridTextColumn Header="Type" Binding="{Binding Type}" Width="90" />
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+        </Grid>
+
+        <Expander Grid.Row="3" Header="Live filter changes (add/delete notifications from the engine)" Margin="0,8,0,0">
+            <DataGrid Style="{StaticResource ReadOnlyGrid}" ItemsSource="{Binding ChangeLog}" Height="160">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Time" Binding="{Binding Time, StringFormat=HH:mm:ss}" Width="80" />
+                    <DataGridTextColumn Header="Change" Binding="{Binding Change}" Width="80" />
+                    <DataGridTextColumn Header="Filter ID" Binding="{Binding FilterId}" Width="90" />
+                    <DataGridTextColumn Header="Name" Binding="{Binding Name}" Width="300" />
+                    <DataGridTextColumn Header="Key" Binding="{Binding FilterKey}" Width="*" />
+                </DataGrid.Columns>
+            </DataGrid>
+        </Expander>
+    </Grid>
+</UserControl>
