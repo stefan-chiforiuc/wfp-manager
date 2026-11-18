@@ -485,3 +485,6 @@ $RECYCLE.BIN/
 artifacts/
 TestResults/
 dist/
+
+# Portable publish profile is part of the build
+!src/WfpManager.App/Properties/PublishProfiles/Portable.pubxml

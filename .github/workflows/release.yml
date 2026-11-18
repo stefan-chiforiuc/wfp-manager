@@ -53,6 +53,7 @@ jobs:
         run: |
           $v = '${{ steps.v.outputs.version }}'
           New-Item -ItemType Directory -Force dist | Out-Null
+          if (-not (Test-Path artifacts/portable/WfpManager.exe)) { throw 'Publish did not produce WfpManager.exe' }
           Copy-Item artifacts/portable/WfpManager.exe "dist/WfpManager-$v-win-x64.exe"
           Compress-Archive -Path artifacts/portable/WfpManager.exe, README.md, LICENSE -DestinationPath "dist/WfpManager-$v-win-x64.zip"
           Get-ChildItem dist -File | ForEach-Object { "$((Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower())  $($_.Name)" } | Set-Content dist/SHA256SUMS.txt

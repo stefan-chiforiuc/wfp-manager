@@ -56,4 +56,5 @@ jobs:
         with:
           name: WfpManager-portable
           path: artifacts/portable/WfpManager.exe
+          if-no-files-found: error
           retention-days: 14
