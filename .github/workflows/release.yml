@@ -64,6 +64,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          $ghArgs = @('${{ steps.v.outputs.tag }}', 'dist/*', '--title', 'WFP Manager ${{ steps.v.outputs.version }}', '--generate-notes', '--verify-tag')
+          $files = (Get-ChildItem dist -File).FullName
+          $ghArgs = @('${{ steps.v.outputs.tag }}') + $files + @('--title', 'WFP Manager ${{ steps.v.outputs.version }}', '--generate-notes', '--verify-tag')
           if ('${{ steps.v.outputs.prerelease }}' -eq 'true') { $ghArgs += '--prerelease' }
           gh release create @args
