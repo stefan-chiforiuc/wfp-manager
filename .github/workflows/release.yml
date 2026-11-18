@@ -67,4 +67,4 @@ jobs:
           $files = (Get-ChildItem dist -File).FullName
           $ghArgs = @('${{ steps.v.outputs.tag }}') + $files + @('--title', 'WFP Manager ${{ steps.v.outputs.version }}', '--generate-notes', '--verify-tag')
           if ('${{ steps.v.outputs.prerelease }}' -eq 'true') { $ghArgs += '--prerelease' }
-          gh release create @args
+          gh release create @ghArgs
