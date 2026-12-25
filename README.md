@@ -7,9 +7,20 @@ A portable Windows app for inspecting and controlling the **Windows Filtering Pl
 
 Built with .NET 10 WPF (Fluent theme), CsWin32-generated P/Invoke into `fwpuclnt.dll`, CommunityToolkit.Mvvm and the .NET generic host.
 
+> [!WARNING]
+> WFP Manager runs as administrator and changes the filters that Windows Firewall, VPNs and security software rely on. Deactivating a filter **deletes it from the system** after saving a backup, and some filters can't be restored by this app (see [How deactivate / activate works](#how-deactivate--activate-works)). It can expose your computer or cut its network connection. Try it on a test machine first, and only change filters you understand. The software comes with [no warranty](LICENSE).
+
 ## Download
 
 Grab `WfpManager-<version>-win-x64.exe` from the [Releases](https://github.com/stefan-chiforiuc/wfp-manager/releases) page (checksums in `SHA256SUMS.txt`). It's a single self-contained file for Windows 10/11 x64, with no .NET install needed.
+
+The exe is **not code-signed**, so Windows SmartScreen may warn about an unknown publisher. Download it only from the Releases page, and compare its hash with the matching line in `SHA256SUMS.txt` before you run it:
+
+```powershell
+(Get-FileHash .\WfpManager-<version>-win-x64.exe -Algorithm SHA256).Hash.ToLower()
+```
+
+This detects a corrupted or altered download, but it doesn't prove who published it. You can also [build it from source](#build-from-source).
 
 ## Build from source
 
@@ -18,7 +29,7 @@ dotnet publish src/WfpManager.App -p:PublishProfile=Portable
 # -> artifacts\portable\WfpManager.exe  (single self-contained file, no install)
 ```
 
-Copy `WfpManager.exe` anywhere (USB stick, tools folder) and run it. It asks for elevation, since the Base Filtering Engine and the Security log require administrator rights. All state is kept in a `data\` folder next to the exe (`WFPMANAGER_DATA` overrides the location):
+Copy `WfpManager.exe` to a folder that only administrators can write to (see [Where to keep it](#where-to-keep-it)) and run it. It asks for elevation, since the Base Filtering Engine and the Security log require administrator rights. All state is kept in a `data\` folder next to the exe (`WFPMANAGER_DATA` overrides the location):
 
 | Folder | Contents |
 |---|---|
@@ -26,6 +37,12 @@ Copy `WfpManager.exe` anywhere (USB stick, tools folder) and run it. It asks for
 | `data\snapshots` | Saved snapshots |
 | `data\exports` | Default location for exported diffs |
 | `data\logs` | Daily log files |
+
+### Where to keep it
+
+The app runs as administrator and trusts the files in `data\`. If other programs can write to that folder, they could alter a saved filter that you later re-activate, or replace the exe itself. Keep the app in a folder that only administrators can write to, such as `C:\Program Files\WfpManager`, and not in Downloads, on the desktop or on a shared drive. If you set `WFPMANAGER_DATA`, the same applies to that folder. If you run it from a USB stick, check a filter's conditions on the *Disabled filters* page before you activate it.
+
+Snapshots, backups, exports and logs can contain user names, SIDs, application paths and IP addresses. Review them before you share them, for example in a GitHub issue.
 
 ## Pages
 
@@ -57,7 +74,7 @@ Activating rebuilds the native `FWPM_FILTER0` from the backup and adds it in a t
 ## CI / releases
 
 - **CI** (`.github/workflows/ci.yml`): every push/PR to `main` restores, builds, runs the tests (including the read-only live WFP tests, since hosted Windows runners are elevated) and uploads the portable exe as an artifact.
-- **Release** (`.github/workflows/release.yml`): pushing a tag `vX.Y.Z` runs the tests, publishes the exe with that version stamped in, and creates a GitHub release with the `.exe`, a `.zip` (exe + README + LICENSE) and `SHA256SUMS.txt`. Tags with a suffix (`v0.2.0-beta.1`) become pre-releases.
+- **Release** (`.github/workflows/release.yml`): pushing a tag `vX.Y.Z` runs the tests, publishes the exe with that version stamped in, and creates a GitHub release with the `.exe`, a `.zip` (exe + README + LICENSE + third-party notices), the license files and `SHA256SUMS.txt`. Tags with a suffix (`v0.2.0-beta.1`) become pre-releases.
 
 ```powershell
 git tag v0.1.1; git push origin v0.1.1
@@ -79,3 +96,11 @@ $env:WFPMANAGER_LIVE_WRITE_TESTS = 1                        # opt-in: add/deacti
 | `src/WfpManager.App` | WPF UI (MVVM, generic host, Fluent `ThemeMode`) |
 | `tools/make-icon.ps1` | Regenerates `src/WfpManager.App/Assets/app.ico` (all sizes drawn natively) |
 | `tests/WfpManager.Core.Tests` | xUnit v3 on Microsoft.Testing.Platform: value/filter marshalling round-trips, diff, audit XML parsing, live engine tests |
+
+## Security
+
+Please report vulnerabilities privately, as described in [SECURITY.md](SECURITY.md).
+
+## License
+
+[MIT](LICENSE). The released exe bundles third-party components, listed in [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt).
